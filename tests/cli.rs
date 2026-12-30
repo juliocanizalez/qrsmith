@@ -195,6 +195,18 @@ fn warns_about_light_on_dark_colors() {
 }
 
 #[test]
+fn judges_polarity_from_the_painted_colors() {
+    let path = temp_dir("painted").join("code.svg");
+    let path = path.to_str().unwrap();
+    let swapped = run(&["hi", "--fg", "#fff", "--bg", "#000", "--invert", "-o", path]);
+    assert!(swapped.status.success());
+    assert_eq!(stderr(&swapped), "");
+
+    let inverted = run(&["hi", "--fg", "#036", "--invert", "-f", "-o", path]);
+    assert!(stderr(&inverted).contains("#ffffff on #003366 is light on dark"));
+}
+
+#[test]
 fn builds_a_wifi_payload_with_escaped_values() {
     let args = [
         "wifi",

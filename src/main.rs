@@ -118,9 +118,11 @@ fn emit(data: &[u8], options: &Options, format: Option<Format>) -> Result<(), Fa
 
     let mut fg = options.fg.unwrap_or(Rgb::BLACK);
     let mut bg = options.bg.unwrap_or(Rgb::WHITE);
-    warn_about_colors(fg, bg);
     if options.invert {
         std::mem::swap(&mut fg, &mut bg);
+    }
+    if options.fg.is_some() || options.bg.is_some() {
+        warn_about_colors(fg, bg);
     }
     let scale = options.scale.unwrap_or(8) as usize;
     let bytes = match format {
