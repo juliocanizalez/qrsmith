@@ -210,6 +210,12 @@ fn builds_a_wifi_payload_with_escaped_values() {
 }
 
 #[test]
+fn accepts_a_wifi_password_that_starts_with_a_hyphen() {
+    let args = ["wifi", "--ssid", "Lobby", "--password", "-dash-first"];
+    assert_eq!(payload(run(&args)), "WIFI:T:WPA;S:Lobby;P:-dash-first;;");
+}
+
+#[test]
 fn marks_hidden_and_open_wifi_networks() {
     let args = [
         "wifi",

@@ -117,6 +117,7 @@ pub struct Wifi {
 
     #[arg(
         long,
+        allow_hyphen_values = true,
         help = "Network password; shows up in shell history, so prefer the \
                 QRSMITH_WIFI_PASSWORD environment variable or --password-stdin"
     )]
