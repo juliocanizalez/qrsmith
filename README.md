@@ -50,7 +50,7 @@ $ qrsmith "https://example.com"
 ```sh
 echo "https://example.com/from-a-pipe" | qrsmith -o link.png
 qrsmith "https://example.com" -o link.svg --scale 10 --fg "#0b3d91"
-printf 'correct horse battery\n' | qrsmith wifi --ssid "Guest Network" --password-stdin -o wifi.png
+qrsmith wifi --ssid "Guest Network" --password-stdin -o wifi.png < wifi-password.txt
 qrsmith vcard --first-name Ada --last-name Example --email ada@example.com -o card.svg
 qrsmith completions zsh > _qrsmith
 ```
@@ -78,8 +78,8 @@ Input handling:
 
 - With no text, or with `-`, the input is read from stdin and one trailing newline is removed.
 - To encode a word that is also a subcommand, use `qrsmith -- wifi`.
-- The Wi-Fi password is taken from `--password-stdin`, `--password` or `QRSMITH_WIFI_PASSWORD`. The first and last
-  keep it out of your shell history.
+- The Wi-Fi password is taken from `--password-stdin`, `--password` or `QRSMITH_WIFI_PASSWORD`. To keep it out of
+  your shell history, avoid `--password` and load the value from a file or a password manager instead of typing it.
 - Exit status is 0 on success, 1 when the code cannot be produced or written, and 2 for invalid usage.
 
 In a terminal, qrsmith sets white on black itself, so the code scans on light and dark themes. When stdout is piped,
