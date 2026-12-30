@@ -1,0 +1,23 @@
+[package]
+name = "qrsmith"
+version = "0.1.0"
+edition = "2024"
+description = "QR codes in the terminal or as SVG and PNG files, with Wi-Fi and contact card helpers"
+license = "MIT"
+repository = "https://github.com/juliocanizalez/qrsmith"
+publish = false
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+clap_complete = "4.6"
+png = "0.18"
+qrcode = { version = "0.15", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+resvg = { version = "0.51", default-features = false }
+rqrr = { version = "0.11", default-features = false }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
