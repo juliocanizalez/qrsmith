@@ -23,4 +23,12 @@ awk -v version="$version" -v arm="$arm" -v intel="$intel" '
   sha != "" && /sha256 "/ { sub(/".*"/, "\"" sha "\""); sha = "" }
   { print }
 ' "$formula" > "$formula.tmp"
+
+for line in "version \"$version\"" "sha256 \"$arm\"" "sha256 \"$intel\""; do
+  if ! grep -qF "$line" "$formula.tmp"; then
+    echo "$formula has no line to set $line" >&2
+    rm "$formula.tmp"
+    exit 1
+  fi
+done
 mv "$formula.tmp" "$formula"

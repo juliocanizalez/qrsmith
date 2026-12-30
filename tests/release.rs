@@ -61,3 +61,12 @@ fn leaves_the_formula_untouched_when_a_checksum_is_malformed() {
     assert!(!bump(&formula, &assets).status.success());
     assert_eq!(std::fs::read_to_string(&formula).unwrap(), FORMULA);
 }
+
+#[test]
+fn fails_when_the_formula_has_no_line_to_update() {
+    let (assets, formula) = setup("bump-drift", &"a".repeat(64), &"b".repeat(64));
+    let drifted = FORMULA.replace("on_intel do", "on_x86 do");
+    std::fs::write(&formula, &drifted).unwrap();
+    assert!(!bump(&formula, &assets).status.success());
+    assert_eq!(std::fs::read_to_string(&formula).unwrap(), drifted);
+}
