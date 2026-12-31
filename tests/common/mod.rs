@@ -89,10 +89,7 @@ pub fn read_png(path: &Path) -> (usize, Vec<[u8; 3]>) {
     let mut buffer = vec![0; reader.output_buffer_size().unwrap()];
     let info = reader.next_frame(&mut buffer).unwrap();
     assert_eq!(info.width, info.height);
-    let pixels = buffer[..info.buffer_size()]
-        .chunks_exact(3)
-        .map(|p| [p[0], p[1], p[2]])
-        .collect();
+    let pixels = buffer[..info.buffer_size()].as_chunks::<3>().0.to_vec();
     (info.width as usize, pixels)
 }
 
